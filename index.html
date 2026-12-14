@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowers for Terry</title>
-<meta name="claude:search" content="An animated bouquet page: flower stems grow one by one, pixel-art blue orchids and white daisies bloom, the bouquet gets wrapped in paper and tied with a blue ribbon, and the name Terry appears in script at the end with a sweet note about flowers forever, then an envelope opens to a pixel-font letter that types itself out with keyboard click sounds, with optional soft ambient piano music. Soft sky-blue background with a replay button. Like a digital flower card or e-card.">
+<meta name="claude:search" content="An animated bouquet page: flower stems grow one by one, pixel-art blue orchids and white daisies bloom, the bouquet gets wrapped in paper and tied with a blue ribbon, a pink pixel sheep that baas when tapped appears beside it, and the name Terry appears in script at the end with a sweet note about flowers forever, then an envelope opens to a pixel-font letter that types itself out with keyboard click sounds, with optional soft ambient piano music and a tap-for-a-reminder button with kind affirmations. Soft sky-blue background with a replay button. Like a digital flower card or e-card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pixelify+Sans:wght@400;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -31,8 +31,10 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 35%,var(
 @keyframes slide{to{opacity:1;transform:none}}
 h1{font:400 clamp(64px,16vw,120px)/1 'Great Vibes',cursive;margin:-10px 0 0;color:var(--ink);min-height:1.1em;text-align:center}
 h1,#msg{position:relative;z-index:5}
+h1#name{padding:.45em .4em .2em;margin-top:-.5em;line-height:1.05}
+p#msg{padding:.2em .4em .25em}
 @media(max-width:600px){body{padding-top:64px}#music{padding:6px 14px;font-size:13px;min-height:40px}}
-h1 span{display:inline-block;opacity:0;transform:translateY(20px) scale(.8);animation:letter .7s ease-out forwards}
+h1 span{display:inline-block;padding:.25em .2em;margin:-.25em -.2em;opacity:0;transform:translateY(20px) scale(.8);animation:letter .7s ease-out forwards}
 @keyframes letter{to{opacity:1;transform:none}}
 #msg{margin:6px 0 0;font:400 clamp(26px,6.5vw,40px)/1.2 'Great Vibes',cursive;text-align:center;max-width:22ch;opacity:0;transform:translateY(12px);animation:slide 1.2s ease-out forwards}
 button{margin-top:14px;font:600 15px Nunito,sans-serif;color:var(--ink);background:transparent;border:1.5px solid currentColor;border-radius:99px;padding:10px 22px;min-height:44px;cursor:pointer;opacity:0;animation:fade .6s ease forwards}
@@ -64,7 +66,21 @@ button:focus-visible{outline:3px solid #2f7bff;outline-offset:3px}
 .fh{position:absolute;width:40px;height:36px;pointer-events:none;animation:floatup 1.3s steps(10) forwards}
 .fh svg{width:100%;height:100%;display:block}
 @keyframes floatup{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1)}}
-#envwrap small{font:600 15px Nunito,sans-serif}@keyframes bob{50%{transform:translateY(-6px)}}
+#envwrap small{font:600 15px Nunito,sans-serif}
+.sheepidle{transform-box:fill-box;transform-origin:center bottom;animation:sbob 1.4s steps(2) infinite}
+@keyframes sbob{50%{transform:translateY(-3px) scaleY(1.03)}}
+.sheepg{cursor:pointer;transform-box:fill-box;transform-origin:center bottom;outline:none}
+.sheepg:focus-visible{filter:drop-shadow(0 0 3px #fff)}
+.sheepg.hop{animation:hop .5s steps(4)}
+@keyframes hop{40%{transform:translateY(-16px) rotate(-6deg)}70%{transform:translateY(0) scaleY(.9)}}
+.bubble{font:600 16px 'Pixelify Sans',monospace;fill:var(--ink);animation:bub 1.3s steps(8) forwards;pointer-events:none}
+@keyframes bub{0%{opacity:0;transform:translateY(6px)}15%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+#remind{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px;max-width:360px;text-align:center}
+#rbtn{opacity:1;animation:none;margin:0}
+#rline{margin:0;font:600 18px/1.45 Nunito,sans-serif;padding:14px 20px;border-radius:16px;background:color-mix(in srgb,var(--ink) 9%,transparent);border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+#rline:empty{display:none}
+#rline.pop{animation:rpop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes rpop{from{opacity:0;transform:scale(.85) translateY(6px)}}@keyframes bob{50%{transform:translateY(-6px)}}
 #overlay{position:fixed;inset:0;background:rgba(5,20,50,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 #overlay.show{display:flex}
 #paper{position:relative;width:min(540px,100%);max-height:88vh;overflow:auto;background:#fffdf7 repeating-linear-gradient(transparent 0 37px,#cfe0f5 37px 38px);color:#1a2c5c;border-radius:8px;padding:28px 28px 22px 34px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:rise .7s cubic-bezier(.2,1.2,.4,1)}
@@ -84,7 +100,8 @@ button:focus-visible{outline:3px solid #2f7bff;outline-offset:3px}
 </style>
 <div id="envwrap">
  <button id="env" type="button" aria-label="Open the letter"><svg id="envsvg" viewBox="0 -10 20 24" shape-rendering="crispEdges"></svg></button>
- <small id="envlabel">A letter for you, tap to open</small></div>
+ <small id="envlabel">A letter for you, tap to open</small>
+ <div id="remind"><button id="rbtn" type="button">Tap for a reminder</button><p id="rline" aria-live="polite"></p></div></div>
 <div id="overlay" role="dialog" aria-modal="true" aria-label="Letter for Terry">
  <div id="paper">
   <p id="txt"></p>
@@ -155,8 +172,10 @@ function build(){
  const front=`<g class="slide" style="animation-delay:${wrapT}s"><path d="M70,300 L200,360 L330,300 L240,480 L160,480Z" fill="var(--wrap2)" stroke="var(--wrap)" stroke-width="2"/><path d="M200,360 L200,480 M135,330 L175,478 M265,330 L225,478" stroke="var(--wrap)" stroke-width="1.5" opacity=".7"/></g>`;
  const bowT=wrapT+.8;
  const bow=`<g transform="translate(200,420)"><g class="bow" style="animation-delay:${bowT}s"><path d="M-4,4 L-22,58 L-10,52 L-2,62Z M4,4 L22,58 L10,52 L2,62Z" fill="#1d4ed8"/><ellipse cx="-22" cy="-4" rx="24" ry="12" transform="rotate(-18 -22 -4)" fill="#3a86ff" stroke="#163da8" stroke-width="2"/><ellipse cx="22" cy="-4" rx="24" ry="12" transform="rotate(18 22 -4)" fill="#3a86ff" stroke="#163da8" stroke-width="2"/><circle r="9" fill="#1d4ed8" stroke="#163da8" stroke-width="2"/></g></g>`;
- stage.innerHTML=`<svg viewBox="0 0 400 520" role="img" aria-label="A bouquet of blue orchids and daisies wrapped with a blue bow">${back}${stems}${leaves}${spr}${blooms}${front}${bow}</svg>`;
- const nameT=bowT+.8;
+ const SHEEP=["....ww..ww....","..wwwwwwwwww..",".wwWwwwwwwWww.","FFwwffffffwwFF",".FwffffffffwF.",".wfhEffffhEfw.",".wfEEffffEEfw.",".wbffffffffbw.","wwwffmffmffwww","wWwwffmmffwwWw","wwwwwwwwwwwwww",".wwWwwwwwwWww.","..wwwwwwwwww..","...kk....kk..."];
+ const sheep=`<g class="slide" style="animation-delay:${bowT+.5}s"><g transform="translate(62,448)"><g class="sheepidle"><g class="sheepg" role="button" tabindex="0" aria-label="Pet the pink sheep">${grid(SHEEP,{w:'#ffb6d0',W:'#ffe6f0',f:'#fff1e6',F:'#f6b8c8',E:'#2b1b22',h:'#ffffff',b:'#ff8fb1',p:'#ff6f9a',m:'#c45c7a',k:'#6b4553'},6.6)}</g></g></g></g>`;
+ stage.innerHTML=`<svg viewBox="0 0 400 520" role="img" aria-label="A bouquet of blue orchids and daisies wrapped with a blue bow, with a little pink sheep beside it">${back}${stems}${leaves}${spr}${blooms}${front}${bow}${sheep}</svg>`;
+ const nameT=bowT+1.2;
  nameEl.innerHTML=[...'Terry'].map((ch,i)=>`<span style="animation-delay:${nameT+i*.22}s">${ch}</span>`).join('');
  // once the letters have popped in, swap to plain text so the script letters join properly
  clearTimeout(window._nt);window._nt=setTimeout(()=>{nameEl.textContent='Terry'},(nameT+5*.22+.8)*1000);
@@ -314,6 +333,55 @@ function stopMusic(){
  clearInterval(sched);sched=null;musicOn=false;musicBtn.textContent='Play music';musicBtn.setAttribute('aria-pressed','false');
 }
 musicBtn.addEventListener('click',()=>musicOn?stopMusic():startMusic());document.addEventListener('pointerdown',e=>{if(!e.target.closest('#music')&&!musicOn&&!sched)startMusic()},{once:true});
+// ---- pink sheep ----
+let sheepOut=null;
+function baa(){
+ initAudio();if(!ac)return;
+ if(!sheepOut){sheepOut=ac.createGain();sheepOut.gain.value=.45;sheepOut.connect(ac.destination)}
+ const t=ac.currentTime+.02,dur=.6+Math.random()*.15,f0=300+Math.random()*60;
+ const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f0*1.1,t);o.frequency.linearRampToValueAtTime(f0,t+dur*.3);o.frequency.linearRampToValueAtTime(f0*.9,t+dur);
+ const trem=ac.createOscillator(),tg=ac.createGain();trem.frequency.value=11;tg.gain.value=.35;
+ const amp=ac.createGain();amp.gain.value=.65;trem.connect(tg).connect(amp.gain);
+ const f1=ac.createBiquadFilter();f1.type='bandpass';f1.frequency.value=850;f1.Q.value=3;
+ const f2=ac.createBiquadFilter();f2.type='bandpass';f2.frequency.value=2300;f2.Q.value=5;const g2=ac.createGain();g2.gain.value=.4;
+ const env=ac.createGain();env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(1,t+.05);env.gain.setValueAtTime(1,t+dur*.65);env.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(amp);amp.connect(f1).connect(env);amp.connect(f2).connect(g2).connect(env);env.connect(sheepOut);
+ o.start(t);trem.start(t);o.stop(t+dur+.05);trem.stop(t+dur+.05);
+}
+function petSheep(el){
+ baa();
+ el.classList.remove('hop');void el.getBBox();el.classList.add('hop');
+ const svg=el.ownerSVGElement,tx=document.createElementNS('http://www.w3.org/2000/svg','text');
+ tx.setAttribute('x',62);tx.setAttribute('y',394);tx.setAttribute('text-anchor','middle');tx.setAttribute('class','bubble');
+ tx.textContent='baa!';svg.appendChild(tx);setTimeout(()=>tx.remove(),1400);
+}
+stage.addEventListener('click',e=>{const c=e.target.closest('.sheepg');if(c)petSheep(c)});
+stage.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.sheepg');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();petSheep(c)}});
+// ---- tap for a reminder: goes through all 15 in a shuffled order before repeating ----
+const REMIND=[
+ "You're way more amazing than you give yourself credit for.",
+ "You make people laugh without even trying.",
+ "You're so pretty, inside and out.",
+ "You're really smart, and your ideas matter.",
+ "The people around you are lucky to have you.",
+ "You don't have to be perfect to be great.",
+ "You're kind, and people notice it.",
+ "Not everyone will see your magic, and that's their loss.",
+ "You make hard days a little lighter for the people you love.",
+ "You're stronger than you think.",
+ "It's okay to rest. You're still doing great.",
+ "You deserve the same love you give everyone else.",
+ "Your laugh is one of the best sounds ever.",
+ "You're allowed to take up space. You belong here.",
+ "You're my pink sheep, and there's only one of you."
+];
+let rOrder=[],rLast=-1;
+const rline=document.getElementById('rline');
+document.getElementById('rbtn').addEventListener('click',()=>{
+ if(!rOrder.length){rOrder=REMIND.map((_,i)=>i).sort(()=>Math.random()-.5);if(rOrder[0]===rLast)rOrder.push(rOrder.shift())}
+ rLast=rOrder.shift();rline.textContent=REMIND[rLast];
+ rline.classList.remove('pop');void rline.offsetWidth;rline.classList.add('pop');
+});
 const muteBtn=document.getElementById('mute');
 muteBtn.addEventListener('click',()=>{muted=!muted;muteBtn.textContent=muted?'Sound off':'Sound on';muteBtn.setAttribute('aria-pressed',muted)});
 // ---- pixel envelope ----
