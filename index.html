@@ -30,6 +30,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 35%,var(
 @keyframes fade{to{opacity:1}}
 @keyframes slide{to{opacity:1;transform:none}}
 h1{font:400 clamp(64px,16vw,120px)/1 'Great Vibes',cursive;margin:-10px 0 0;color:var(--ink);min-height:1.1em;text-align:center}
+h1,#msg{position:relative;z-index:5}
+@media(max-width:600px){body{padding-top:64px}#music{padding:6px 14px;font-size:13px;min-height:40px}}
 h1 span{display:inline-block;opacity:0;transform:translateY(20px) scale(.8);animation:letter .7s ease-out forwards}
 @keyframes letter{to{opacity:1;transform:none}}
 #msg{margin:6px 0 0;font:400 clamp(26px,6.5vw,40px)/1.2 'Great Vibes',cursive;text-align:center;max-width:22ch;opacity:0;transform:translateY(12px);animation:slide 1.2s ease-out forwards}
@@ -156,6 +158,8 @@ function build(){
  stage.innerHTML=`<svg viewBox="0 0 400 520" role="img" aria-label="A bouquet of blue orchids and daisies wrapped with a blue bow">${back}${stems}${leaves}${spr}${blooms}${front}${bow}</svg>`;
  const nameT=bowT+.8;
  nameEl.innerHTML=[...'Terry'].map((ch,i)=>`<span style="animation-delay:${nameT+i*.22}s">${ch}</span>`).join('');
+ // once the letters have popped in, swap to plain text so the script letters join properly
+ clearTimeout(window._nt);window._nt=setTimeout(()=>{nameEl.textContent='Terry'},(nameT+5*.22+.8)*1000);
  const msg=document.getElementById('msg');msg.style.animation='none';
  void btn.offsetWidth;msg.style.animation='';msg.style.animationDelay=(nameT+1.4)+'s';
  envwrap.style.animation='none';resetEnv();void envwrap.offsetWidth;
